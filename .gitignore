@@ -6,9 +6,8 @@ __pycache__/
 .env
 .claude/
 
-# large or regenerable data (see README for how to rebuild)
+# large or regenerable data (the raw BattLeDIM CSVs ARE committed; see docs/GETTING_STARTED.md to rebuild the rest)
 data/processed/
-data/raw/*.csv
 data/raw/*.xlsx
 data/raw/L-TOWN_Real.inp
 data/synthetic/*.joblib
