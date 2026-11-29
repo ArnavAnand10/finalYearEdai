@@ -58,11 +58,12 @@ found; chosen after seeing 2019, so optimistic). Possible bigger lever not tried
 * The streaming engine reproduces the offline pipeline exactly (verified) and needs about 0.7 s per 5-minute step.
 
 ## Status and next work
-Done: pipeline, models, evaluation, incident logic, streaming engine, FastAPI endpoints, simulator, getting-started guide.
-To do, in order: (1) test the TimescaleDB write path end to end (written, never run against a live database: start Docker Desktop, run
-`docker compose up -d`, start the API without `AQUAWATCH_DB=off`, replay, `/health` must show `connected`); (2) React dashboard
-(network overview, live score chart, alert list, sensor detail, alert evidence expected vs actual, analytics); (3) Docker Compose
-services for backend and dashboard; (4) consumption forecast; (5) technical report incl. limitations.
+Done: pipeline, models, evaluation, incident logic, streaming engine, FastAPI endpoints, simulator, getting-started guide, React
+dashboard (`frontend/`, `npm run dev`). The TimescaleDB write path connects and per-step rows are written; incident/alert row writes
+were still being verified.
+To do, in order: (1) confirm incident and alert rows in TimescaleDB and look at the dashboard in a browser (it compiles and its API
+calls work, but it has not been checked visually); (2) Docker Compose services for backend and dashboard; (3) consumption forecast;
+(4) technical report incl. limitations.
 
 ## Working agreements
 Clarify before large or irreversible steps (installs, deleting data, pushes). Keep results honest and reproducible: scripts write

@@ -6,8 +6,9 @@ Everything needed to run AquaWatch from a fresh clone. Commands are for Windows 
 ## 0. What is here and what is not
 * **Done:** data pipeline, models, evaluation, incident logic (type / severity / zone), the streaming engine, the FastAPI
   backend, the TimescaleDB layer and the sensor simulator.
-* **Not built yet:** the React dashboard, the consumption forecast, the report. The database layer is written but has only been
-  tested in memory-only mode so far (see section 6).
+* **Also built:** the React dashboard (`frontend/`).
+* **Not built yet:** the consumption forecast, Docker services for the backend and dashboard, the report. The database layer is
+  written but has only been tested in memory-only mode so far (see section 6).
 * **In git:** all code, the small trained models (`backend/models/`), the raw BattLeDIM CSVs (`data/raw/`, CC-BY-4.0, Zenodo
   record 4017659), result tables (`data/results/`).
 * **Not in git (rebuilt by script):** `data/processed/*.pkl` and the synthetic runs `data/synthetic/*.joblib` (files over 100 MB).
@@ -51,9 +52,21 @@ one reading every `--interval` seconds:
 Processing takes about 0.7 s per step, so use `--interval 1` or more. Each line shows the detector score, status, network health,
 latency and, when it happens, `incident opened / updated / closed` with type, severity, zone and tier.
 
+**Dashboard** (React + Vite, needs Node.js 20+; third terminal, from the repo root):
+```powershell
+cd frontend
+npm install
+npm run dev                   # http://localhost:5173, talks to the API on localhost:8000 through /api
+```
+Start the API and the simulator first; the dashboard follows whichever data source (real or synthetic) is being streamed. It shows the
+live network map (pipes and sensors from `L-TOWN.inp`), a status headline, alerts, the detector score timeline, the
+expected-versus-actual evidence for an alert, a sensor table with 24-hour charts, and history / performance. Synthetic data is
+always shown with a banner. If the API runs elsewhere set `VITE_API_TARGET=http://host:port` before `npm run dev`.
+
 **Endpoints** (all take `?source=real|synthetic`): `POST /sensor-reading`, `POST /bootstrap`, `GET /latest-status`,
 `/network-health`, `/anomalies`, `/leaks`, `/incidents`, `/alerts`, `/incidents/{id}/evidence` (expected vs actual),
-`/sensor/{id}`, `/series`, `/analytics`, `/health` (includes processing latency), `POST /reset`.
+`/sensor/{id}`, `/series`, `/analytics`, `/network-map` and `/network-geometry` (drawing data), `/health` (includes processing latency),
+`POST /reset`.
 
 ## 4. Rebuild the derived data (only if you need to reproduce or retrain)
 ```powershell
@@ -88,6 +101,7 @@ simulator --REST--> FastAPI (/sensor-reading)
 
 ## 7. Next steps for the team
 1. Test the database path end to end (section 6).
-2. React dashboard: network overview, live score chart, alert list, sensor detail, alert evidence (expected vs actual), analytics.
+2. Review the dashboard against a longer replay and polish it (it was built and compiled but only lightly tested).
 3. Docker Compose services for the backend and dashboard.
-4. Technical report (data, architecture, models, experiments, evaluation, limitations).
+4. Consumption forecast (listed in the brief).
+5. Technical report (data, architecture, models, experiments, evaluation, limitations).

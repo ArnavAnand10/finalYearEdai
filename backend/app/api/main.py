@@ -53,9 +53,24 @@ def _state(source: str):
     return STATE["engine"].state(source)
 
 
+def _safe(o):
+    """JSON cannot carry NaN or infinity: turn them into null (evidence values can be NaN when a window has no night or day rows)."""
+    if isinstance(o, dict):
+        return {k: _safe(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_safe(v) for v in o]
+    if isinstance(o, float) and (o != o or o in (float("inf"), float("-inf"))):
+        return None
+    return o
+
+
 def _public(rec: dict | None) -> dict | None:
     if rec is None:
         return None
+    return _safe(_public_raw(rec))
+
+
+def _public_raw(rec: dict) -> dict:
     out = {k: v for k, v in rec.items() if k not in ("evidence",)}
     out["incident_id"] = rec["db_id"] or rec["local_id"]
     out["evidence_summary"] = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in rec["evidence"].items() if k != "zone_mean"}
@@ -122,6 +137,39 @@ def latest_status(source: Literal["real", "synthetic"] = "real"):
             "score": r.score, "if_score": r.if_score, "threshold": st.thr_x, "is_anomaly": r.is_anomaly,
             "quality": r.quality, "open_incident": _public(st.incidents[cur.id]) if cur else None,
             "latest_values": {s: v for s, v in r.raw.items()}}
+
+
+@app.get("/network-geometry")
+def network_geometry_endpoint():
+    """Static drawing data: sensor positions and all pipe segments from the L-Town network file."""
+    from app.features.pipe_zones import network_geometry
+    return network_geometry()
+
+
+@app.get("/network-map")
+def network_map(source: Literal["real", "synthetic"] = "real"):
+    """Per-sensor state for the map: latest value, data quality, deviation from normal (z), and the zone summary."""
+    from app.classification.incident_classifier import ZONE_COL, ZONE_NAMES
+    from app.features.zones import UNRELIABLE_SENSORS, ZONE_OF
+    st = _state(source)
+    r, f = st.last, st.last_feats
+    if r is None or f is None:
+        raise HTTPException(404, "no scored data yet")
+    cur = st.tracker.current
+    inc = st.incidents[cur.id] if cur else None
+    affected = set(inc["sensors"]) if inc else set()
+    sensors = []
+    for s, zone in ZONE_OF.items():
+        val, q = r.clean.get(s, (None, "missing"))
+        z = f.get(f"z_{s}")
+        sensors.append(dict(id=s, zone=zone, value=val, quality=q, z=None if z is None or pd.isna(z) else round(float(z), 2),
+                            reliable=s not in UNRELIABLE_SENSORS, affected=s in affected))
+    def _d(v):
+        return 0.0 if v is None or v != v else float(v)
+    zones = {zone: dict(delta_6h_m=round(_d(r.features.get(ZONE_COL[zone])), 3), probable=bool(inc and inc.get("zone") == zone))
+             for zone in ZONE_NAMES.values()}
+    return {"time": r.time.isoformat(), "status": r.status, "sensors": sensors, "zones": zones,
+            "incident": _public(inc) if inc else None}
 
 
 @app.get("/network-health")

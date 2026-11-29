@@ -29,6 +29,22 @@ def _parse_inp(path=None):
     return coords, pipes
 
 
+_GEOMETRY_CACHE: dict = {}
+
+
+def network_geometry(path=None) -> dict:
+    """Drawing data for the dashboard map: pressure-sensor positions and every pipe as a line segment (cached)."""
+    if "g" not in _GEOMETRY_CACHE:
+        coords, pipes = _parse_inp(path)
+        segs = [[coords[a][0], coords[a][1], coords[b][0], coords[b][1]] for a, b in pipes.values() if a in coords and b in coords]
+        sensors = [dict(id=s, x=coords[s][0], y=coords[s][1], zone=z) for s, z in ZONE_OF.items() if s in coords]
+        xs = [p[0] for p in segs] + [p[2] for p in segs]
+        ys = [p[1] for p in segs] + [p[3] for p in segs]
+        _GEOMETRY_CACHE["g"] = dict(sensors=sensors, pipes=[[round(v, 1) for v in s] for s in segs],
+                                    bounds=dict(x0=min(xs), x1=max(xs), y0=min(ys), y1=max(ys)))
+    return _GEOMETRY_CACHE["g"]
+
+
 def pipe_zone_table(path=None) -> pd.DataFrame:
     """Index = pipe id; columns: x, y, zone, dist_to_sensor."""
     coords, pipes = _parse_inp(path)
