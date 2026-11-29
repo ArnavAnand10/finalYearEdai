@@ -30,11 +30,35 @@ About half of the real leaks barely show in the sensors (small, slow-growing or 
 recall. Real false alarms cannot be measured cleanly because a leak is almost always active. Plain accuracy is not used.
 
 ## Layout
-* `backend/app`: cleaning, features, detection, alerting (incident tracker), classification (type, severity, zone), db schema
+* `backend/app`: cleaning, features, detection, alerting (incident tracker), classification (type, severity, zone), simulation engine (`simulation/`), FastAPI server (`api/main.py`), db schema
 * `backend/training`: training, evaluation and experiment scripts; `backend/synthetic`: scenario generator; `backend/tests`
+* `frontend`: React + Vite + TypeScript + Tailwind dashboard (L-Town network map, live 33-sensor table, ML analytics & incident alerts)
 * `docs/architecture.md`: architecture and decisions; `docker-compose.yml`: TimescaleDB
 
-## Reproduce
+## Running the AquaWatch Web App
+
+### 1. Backend (FastAPI + ML Models)
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt      # Python 3.11
+.venv\Scripts\uvicorn app.api.main:app --reload --port 8000
+```
+- Uses the pre-trained models in `backend/models/` (`detectors.joblib`, `leakflow_regressor_local.joblib`, `feature_profile.joblib`, `pump_conditioner.joblib`) and the L-Town network in `data/raw/L-TOWN.inp`.
+- Runs built-in BattLeDIM-calibrated synthetic scenarios out of the box, and automatically enables **BattLeDIM Real 2019** replay if the 2019 SCADA CSVs are placed in `data/raw/`.
+
+### 2. Frontend (React + Vite)
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173` in your browser:
+1. Select a scenario and target zone in the top bar, then click **Run Simulation**.
+2. Use **Network & Sensors** to inspect the animated L-Town pipe network, pressure residuals, and live 33-sensor readings.
+3. Switch to **ML Analytics** to view XGBoost leak probabilities, confidence levels, zone localization breakdown, time-series charts, and incident alerts.
+
+## Reproduce Training & Tests
 ```
 cd backend
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt      # Python 3.11
