@@ -1,0 +1,22 @@
+open,confirmed,type,severity,est_flow,zone
+2019-01-18 08:35:00,False,high_consumption,critical,38.7,Central
+2019-01-25 08:15:00,False,burst,critical,50.3,East
+2019-04-05 05:55:00,True,leak,critical,73.7,Central
+2019-04-05 23:30:00,True,leak,critical,58.3,North-West
+2019-04-07 00:45:00,False,high_consumption,high,32.7,Central
+2019-04-21 04:40:00,False,burst,critical,34.8,Central
+2019-04-23 02:45:00,False,leak,low,4.8,North-West
+2019-04-28 04:25:00,False,unknown,low,15.8,North-West
+2019-06-02 03:00:00,False,unknown,low,25.2,West
+2019-06-13 18:50:00,True,leak,critical,85.1,Central
+2019-06-14 20:35:00,False,high_consumption,high,31.9,West
+2019-06-16 02:35:00,False,high_consumption,critical,38.4,North-West
+2019-06-22 05:40:00,False,leak,medium,19.5,North-West
+2019-07-13 03:40:00,False,high_consumption,high,22.1,East
+2019-07-17 01:40:00,False,unknown,low,7.7,East
+2019-08-29 04:00:00,False,leak,high,32.4,North-West
+2019-08-31 04:05:00,False,unknown,low,29.3,East
+2019-08-31 16:50:00,False,unknown,low,21.3,Central
+2019-09-01 00:55:00,False,leak,medium,19.0,North-West
+2019-10-20 03:10:00,False,unknown,low,19.7,West
+2019-10-26 05:50:00,True,leak,critical,56.6,Central

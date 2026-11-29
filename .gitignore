@@ -1,0 +1,20 @@
+# environments and caches
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.claude/
+
+# large or regenerable data (see README for how to rebuild)
+data/processed/
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/L-TOWN_Real.inp
+data/synthetic/*.joblib
+data/synthetic_test_seed*/
+data/results/*.joblib
+
+# course documents and local working notes
+projectDocs/
+context.md

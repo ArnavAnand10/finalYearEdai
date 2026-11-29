@@ -1,0 +1,16 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: aquawatch-db
+    environment:
+      POSTGRES_USER: aquawatch
+      POSTGRES_PASSWORD: aquawatch
+      POSTGRES_DB: aquawatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - aquawatch_pgdata:/var/lib/postgresql/data
+      - ./backend/app/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+volumes:
+  aquawatch_pgdata:

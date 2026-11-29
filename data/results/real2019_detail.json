@@ -1,0 +1,206 @@
+{
+  "zscore_pressure": {
+    "alerts": 232,
+    "alerts_per_month": 19.12087912087912,
+    "recall_1d": 0.7368421052631579,
+    "recall_3d": 1.0,
+    "recall_7d": 1.0,
+    "ttd_median_h_3d": 20.333333333333332,
+    "alerts_unmatched_3d": 190,
+    "onsets_with_alert_already_open": 3,
+    "by_size": {
+      "large(>20)": {
+        "mean": 1.0,
+        "size": 5
+      },
+      "medium(10-20)": {
+        "mean": 1.0,
+        "size": 9
+      },
+      "small(<10)": {
+        "mean": 1.0,
+        "size": 5
+      }
+    },
+    "by_type": {
+      "abrupt": {
+        "mean": 1.0,
+        "size": 9
+      },
+      "incipient": {
+        "mean": 1.0,
+        "size": 10
+      }
+    }
+  },
+  "iqr_robust": {
+    "alerts": 253,
+    "alerts_per_month": 20.851648351648354,
+    "recall_1d": 0.9473684210526315,
+    "recall_3d": 1.0,
+    "recall_7d": 1.0,
+    "ttd_median_h_3d": 14.916666666666666,
+    "alerts_unmatched_3d": 205,
+    "onsets_with_alert_already_open": 3,
+    "by_size": {
+      "large(>20)": {
+        "mean": 1.0,
+        "size": 5
+      },
+      "medium(10-20)": {
+        "mean": 1.0,
+        "size": 9
+      },
+      "small(<10)": {
+        "mean": 1.0,
+        "size": 5
+      }
+    },
+    "by_type": {
+      "abrupt": {
+        "mean": 1.0,
+        "size": 9
+      },
+      "incipient": {
+        "mean": 1.0,
+        "size": 10
+      }
+    }
+  },
+  "night_flow": {
+    "alerts": 25,
+    "alerts_per_month": 2.0604395604395607,
+    "recall_1d": 0.0,
+    "recall_3d": 0.3684210526315789,
+    "recall_7d": 0.42105263157894735,
+    "ttd_median_h_3d": 43.75,
+    "alerts_unmatched_3d": 18,
+    "onsets_with_alert_already_open": 1,
+    "by_size": {
+      "large(>20)": {
+        "mean": 0.6,
+        "size": 5
+      },
+      "medium(10-20)": {
+        "mean": 0.33,
+        "size": 9
+      },
+      "small(<10)": {
+        "mean": 0.2,
+        "size": 5
+      }
+    },
+    "by_type": {
+      "abrupt": {
+        "mean": 0.78,
+        "size": 9
+      },
+      "incipient": {
+        "mean": 0.0,
+        "size": 10
+      }
+    }
+  },
+  "isolation_forest": {
+    "alerts": 226,
+    "alerts_per_month": 18.626373626373628,
+    "recall_1d": 0.3684210526315789,
+    "recall_3d": 0.9473684210526315,
+    "recall_7d": 1.0,
+    "ttd_median_h_3d": 37.33333333333333,
+    "alerts_unmatched_3d": 195,
+    "onsets_with_alert_already_open": 9,
+    "by_size": {
+      "large(>20)": {
+        "mean": 1.0,
+        "size": 5
+      },
+      "medium(10-20)": {
+        "mean": 0.89,
+        "size": 9
+      },
+      "small(<10)": {
+        "mean": 1.0,
+        "size": 5
+      }
+    },
+    "by_type": {
+      "abrupt": {
+        "mean": 0.89,
+        "size": 9
+      },
+      "incipient": {
+        "mean": 1.0,
+        "size": 10
+      }
+    }
+  },
+  "xgboost": {
+    "alerts": 157,
+    "alerts_per_month": 12.93956043956044,
+    "recall_1d": 0.47368421052631576,
+    "recall_3d": 0.8421052631578947,
+    "recall_7d": 1.0,
+    "ttd_median_h_3d": 18.666666666666664,
+    "alerts_unmatched_3d": 132,
+    "onsets_with_alert_already_open": 4,
+    "by_size": {
+      "large(>20)": {
+        "mean": 0.8,
+        "size": 5
+      },
+      "medium(10-20)": {
+        "mean": 0.78,
+        "size": 9
+      },
+      "small(<10)": {
+        "mean": 1.0,
+        "size": 5
+      }
+    },
+    "by_type": {
+      "abrupt": {
+        "mean": 1.0,
+        "size": 9
+      },
+      "incipient": {
+        "mean": 0.7,
+        "size": 10
+      }
+    }
+  },
+  "xgboost_synth": {
+    "alerts": 137,
+    "alerts_per_month": 11.291208791208792,
+    "recall_1d": 0.42105263157894735,
+    "recall_3d": 0.7894736842105263,
+    "recall_7d": 0.9473684210526315,
+    "ttd_median_h_3d": 23.583333333333332,
+    "alerts_unmatched_3d": 118,
+    "onsets_with_alert_already_open": 4,
+    "by_size": {
+      "large(>20)": {
+        "mean": 0.8,
+        "size": 5
+      },
+      "medium(10-20)": {
+        "mean": 0.78,
+        "size": 9
+      },
+      "small(<10)": {
+        "mean": 0.8,
+        "size": 5
+      }
+    },
+    "by_type": {
+      "abrupt": {
+        "mean": 0.89,
+        "size": 9
+      },
+      "incipient": {
+        "mean": 0.7,
+        "size": 10
+      }
+    }
+  }
+}

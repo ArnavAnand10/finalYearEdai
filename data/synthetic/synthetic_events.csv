@@ -1,0 +1,71 @@
+scenario,run_id,start,end,zone,sensors,magnitude,notes
+small_leak,small_leak_00,2019-01-21 08:50:00,2019-01-27 23:55:00,West,[],6.219325600403323,
+small_leak,small_leak_01,2019-02-11 10:40:00,2019-02-17 23:55:00,North-West,[],6.891917485368809,
+small_leak,small_leak_02,2019-03-04 04:30:00,2019-03-10 23:55:00,Central,[],5.378524631129668,
+small_leak,small_leak_03,2019-03-25 05:40:00,2019-03-31 23:55:00,East,[],3.698762418046549,
+small_leak,small_leak_04,2019-04-15 16:00:00,2019-04-21 23:55:00,East,[],5.826180532405944,
+small_leak,small_leak_05,2019-05-06 00:45:00,2019-05-12 23:55:00,West,[],3.29151370844533,
+small_leak,small_leak_06,2019-05-27 02:05:00,2019-06-02 23:55:00,North-West,[],5.309386151256937,
+small_leak,small_leak_07,2019-06-17 08:10:00,2019-06-23 23:55:00,West,[],7.809488322747573,
+small_leak,small_leak_08,2019-07-08 10:55:00,2019-07-14 23:55:00,East,[],4.529783120753263,
+small_leak,small_leak_09,2019-07-29 18:10:00,2019-08-04 23:55:00,Central,[],3.2080708693094624,
+gradual_leak,gradual_leak_00,2019-08-19 00:30:00,2019-08-25 23:55:00,West,[],16.199158428029303,ramp 3.6 d
+gradual_leak,gradual_leak_01,2019-09-09 06:45:00,2019-09-15 23:55:00,West,[],22.046962711304083,ramp 3.8 d
+gradual_leak,gradual_leak_02,2019-09-30 05:30:00,2019-10-06 23:55:00,West,[],17.432491979655218,ramp 2.7 d
+gradual_leak,gradual_leak_03,2019-10-21 07:10:00,2019-10-27 23:55:00,Central,[],24.87038458894923,ramp 3.8 d
+gradual_leak,gradual_leak_04,2019-11-11 06:15:00,2019-11-17 23:55:00,West,[],12.09649977509664,ramp 2.2 d
+gradual_leak,gradual_leak_05,2019-12-02 10:20:00,2019-12-08 23:55:00,West,[],8.236916891039426,ramp 2.5 d
+gradual_leak,gradual_leak_06,2019-12-23 03:05:00,2019-12-29 23:55:00,Central,[],23.76856336711063,ramp 2.8 d
+gradual_leak,gradual_leak_07,2020-01-13 17:20:00,2020-01-19 23:55:00,West,[],15.124943428377165,ramp 3.9 d
+gradual_leak,gradual_leak_08,2020-02-03 12:40:00,2020-02-09 23:55:00,North-West,[],22.75156221419219,ramp 3.2 d
+gradual_leak,gradual_leak_09,2020-02-24 23:00:00,2020-03-01 23:55:00,West,[],9.131500568238028,ramp 3.2 d
+burst,burst_00,2020-03-16 01:15:00,2020-03-18 10:25:00,West,[],21.067638652543508,repaired at end
+burst,burst_01,2020-04-06 15:25:00,2020-04-08 05:05:00,East,[],28.325248514063844,repaired at end
+burst,burst_02,2020-04-27 19:10:00,2020-04-30 11:05:00,East,[],32.84966551991096,repaired at end
+burst,burst_03,2020-05-18 03:55:00,2020-05-20 05:00:00,Central,[],24.651398810577476,repaired at end
+burst,burst_04,2020-06-08 20:20:00,2020-06-11 03:25:00,Central,[],36.08783655894155,repaired at end
+burst,burst_05,2020-06-29 13:55:00,2020-07-01 06:45:00,West,[],38.71879645401252,repaired at end
+burst,burst_06,2020-07-20 04:05:00,2020-07-22 08:45:00,West,[],31.448610280676995,repaired at end
+burst,burst_07,2020-08-10 17:25:00,2020-08-13 05:25:00,Central,[],35.486428322836865,repaired at end
+burst,burst_08,2020-08-31 09:10:00,2020-09-03 06:45:00,West,[],31.059861305058,repaired at end
+burst,burst_09,2020-09-21 11:25:00,2020-09-22 23:45:00,East,[],33.72192730210898,repaired at end
+high_consumption,high_consumption_00,2020-10-12 21:05:00,2020-10-15 02:05:00,All,[],94.06956914067018,+32% daytime (06-22h) demand
+high_consumption,high_consumption_01,2020-11-02 00:20:00,2020-11-04 01:55:00,All,[],80.0933576734725,+28% daytime (06-22h) demand
+high_consumption,high_consumption_02,2020-11-23 16:45:00,2020-11-26 02:20:00,All,[],44.957545379450245,+16% daytime (06-22h) demand
+high_consumption,high_consumption_03,2020-12-14 12:30:00,2020-12-16 15:00:00,All,[],78.50384678961441,+27% daytime (06-22h) demand
+high_consumption,high_consumption_04,2021-01-04 15:15:00,2021-01-08 12:30:00,All,[],51.782192516323164,+18% daytime (06-22h) demand
+high_consumption,high_consumption_05,2021-01-25 23:20:00,2021-01-28 13:50:00,All,[],59.134395945188,+21% daytime (06-22h) demand
+high_consumption,high_consumption_06,2021-02-15 11:20:00,2021-02-18 14:20:00,All,[],76.00766029973532,+26% daytime (06-22h) demand
+high_consumption,high_consumption_07,2021-03-08 19:20:00,2021-03-12 15:25:00,All,[],96.7963939749303,+33% daytime (06-22h) demand
+high_consumption,high_consumption_08,2021-03-29 06:40:00,2021-03-31 21:35:00,All,[],51.68510903306127,+18% daytime (06-22h) demand
+high_consumption,high_consumption_09,2021-04-19 01:50:00,2021-04-21 16:40:00,All,[],90.5205375095501,+30% daytime (06-22h) demand
+sensor_fault,sensor_fault_00,2021-05-10 23:40:00,2021-05-13 05:45:00,Sensor,['n229'],54.166666666666664,stuck/frozen value
+sensor_fault,sensor_fault_01,2021-05-31 21:45:00,2021-06-02 06:00:00,Sensor,['n114'],32.333333333333336,stuck/frozen value
+sensor_fault,sensor_fault_02,2021-06-21 18:15:00,2021-06-23 07:20:00,Sensor,['n114'],37.166666666666664,stuck/frozen value
+sensor_fault,sensor_fault_03,2021-07-12 08:10:00,2021-07-14 03:10:00,Sensor,['n519'],43.083333333333336,stuck/frozen value
+sensor_fault,sensor_fault_04,2021-08-02 07:20:00,2021-08-03 07:30:00,Sensor,['n296'],24.25,stuck/frozen value
+sensor_fault,sensor_fault_05,2021-08-23 18:45:00,2021-08-24 22:45:00,Sensor,['n1'],28.083333333333332,stuck/frozen value
+sensor_fault,sensor_fault_06,2021-09-13 02:55:00,2021-09-15 06:45:00,Sensor,['n114'],51.916666666666664,stuck/frozen value
+sensor_fault,sensor_fault_07,2021-10-04 19:40:00,2021-10-06 09:00:00,Sensor,['n114'],37.416666666666664,stuck/frozen value
+sensor_fault,sensor_fault_08,2021-10-25 14:55:00,2021-10-26 14:55:00,Sensor,['n1'],24.083333333333332,stuck/frozen value
+sensor_fault,sensor_fault_09,2021-11-15 07:10:00,2021-11-16 21:20:00,Sensor,['n296'],38.25,stuck/frozen value
+missing_data,missing_data_00,2021-12-06 03:15:00,2021-12-09 03:10:00,Sensor,"['n722', 'n644', 'n4', 'n506', 'n752']",5.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_01,2021-12-27 00:20:00,2021-12-30 00:15:00,Sensor,"['n495', 'n288', 'n429', 'n726', 'n613', 'n740']",6.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_02,2022-01-17 17:50:00,2022-01-20 17:45:00,Sensor,"['p235', 'n769', 'n519', 'n722']",4.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_03,2022-02-07 06:25:00,2022-02-10 06:20:00,Sensor,"['n4', 'n288', 'p235', 'n726']",4.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_04,2022-02-28 08:00:00,2022-03-03 07:55:00,Sensor,"['n332', 'n54', 'n752', 'n506', 'n679']",5.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_05,2022-03-21 13:00:00,2022-03-24 12:55:00,Sensor,"['n288', 'n105', 'n458']",3.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_06,2022-04-11 09:15:00,2022-04-14 09:10:00,Sensor,"['n429', 'n769', 'n105', 'n54']",4.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_07,2022-05-02 07:05:00,2022-05-05 07:00:00,Sensor,"['n415', 'n726', 'n722', 'p235', 'n469']",5.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_08,2022-05-23 13:10:00,2022-05-26 13:05:00,Sensor,"['n458', 'n726', 'p227', 'n188', 'n163']",5.0,2-8 h dropouts + 1% random NaN
+missing_data,missing_data_09,2022-06-13 08:00:00,2022-06-16 07:55:00,Sensor,"['n769', 'n636', 'n549', 'n1']",4.0,2-8 h dropouts + 1% random NaN
+night_consumption,night_consumption_00,2022-07-05 01:00:00,2022-07-07 04:55:00,All,[],32.220906040994834,+32.2 m3/h between 01:00-05:00 for 3 nights
+night_consumption,night_consumption_01,2022-07-26 01:00:00,2022-07-30 04:55:00,All,[],15.42373504670925,+15.4 m3/h between 01:00-05:00 for 5 nights
+night_consumption,night_consumption_02,2022-08-16 01:00:00,2022-08-20 04:55:00,All,[],37.52002413723703,+37.5 m3/h between 01:00-05:00 for 5 nights
+night_consumption,night_consumption_03,2022-09-06 01:00:00,2022-09-09 04:55:00,All,[],31.44520038235981,+31.4 m3/h between 01:00-05:00 for 4 nights
+night_consumption,night_consumption_04,2022-09-27 01:00:00,2022-09-29 04:55:00,All,[],15.471338446942621,+15.5 m3/h between 01:00-05:00 for 3 nights
+night_consumption,night_consumption_05,2022-10-18 01:00:00,2022-10-20 04:55:00,All,[],10.90428919422829,+10.9 m3/h between 01:00-05:00 for 3 nights
+night_consumption,night_consumption_06,2022-11-08 01:00:00,2022-11-10 04:55:00,All,[],23.021024661845363,+23.0 m3/h between 01:00-05:00 for 3 nights
+night_consumption,night_consumption_07,2022-11-29 01:00:00,2022-12-01 04:55:00,All,[],21.192560817643095,+21.2 m3/h between 01:00-05:00 for 3 nights
+night_consumption,night_consumption_08,2022-12-20 01:00:00,2022-12-22 04:55:00,All,[],14.617302896824587,+14.6 m3/h between 01:00-05:00 for 3 nights
+night_consumption,night_consumption_09,2023-01-10 01:00:00,2023-01-13 04:55:00,All,[],26.731345731096663,+26.7 m3/h between 01:00-05:00 for 4 nights

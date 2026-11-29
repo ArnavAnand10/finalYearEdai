@@ -1,0 +1,9 @@
+pipe,size,true_zone,pred_zone,type,est_flow,confirmed
+p523,28.39,West,Central,high_consumption,38.7,False
+p827,26.46,East,East,burst,50.3,False
+p514,15.58,West,Central,leak,73.7,True
+p331,10.93,Central,Central,burst,34.8,False
+p277,7.36,North-West,West,unknown,25.2,False
+p142,27.04,Central,Central,leak,85.1,True
+p680,5.37,Central,East,high_consumption,22.1,False
+p426,13.56,Central,Central,leak,56.6,True

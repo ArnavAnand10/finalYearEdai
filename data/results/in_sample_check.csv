@@ -1,0 +1,7 @@
+model,rate,alerts,precision,found_3d,found_7d
+HONEST: trained on 2018 only,1.0,11,0.8181818181818182,6,6
+HONEST: trained on 2018 only,2.0,24,0.5,9,12
+HONEST: trained on 2018 only,3.0,34,0.38235294117647056,9,13
+IN-SAMPLE: trained on 2018 + 2019 (test data seen),1.0,11,0.7272727272727273,6,6
+IN-SAMPLE: trained on 2018 + 2019 (test data seen),2.0,23,0.34782608695652173,8,8
+IN-SAMPLE: trained on 2018 + 2019 (test data seen),3.0,36,0.3333333333333333,9,9
